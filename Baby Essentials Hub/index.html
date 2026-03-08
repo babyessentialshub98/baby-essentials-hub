@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Essentials Hub | Premium Baby Care</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #d4a373;
+            --bg-color: #fdfbf7;
+            --white: #ffffff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .brand-name {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #ddd;
+        }
+
+        .slide.active { display: block; animation: fade 0.5s; }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+        }
+        .next { right: 0; border-radius: 3px 0 0 3px; }
+        .prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+        .trust-badges {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 0;
+            background-color: var(--white);
+            border-bottom: 1px solid #eee;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .badge span { font-size: 1.2rem; color: var(--accent-color); }
+
+        .product-section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-track img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+
+        .set-details {
+            background: var(--white);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .set-details h4 { margin-bottom: 5px; }
+        .set-details ul { list-style: none; padding-left: 0; }
+        .set-details li { margin-bottom: 4px; }
+
+        .cradle-specs {
+            background-color: #f0f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+        .cradle-specs strong { color: var(--primary-color); }
+
+        .video-section {
+            padding: 40px 0;
+            background: #1a1a1a;
+            color: white;
+        }
+        .video-section .section-title { color: white; }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media(min-width: 768px) {
+            .video-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .checkout-section {
+            padding: 40px 0;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .booking-form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover { background-color: #b08d55; }
+
+        .instagram-note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff0f5;
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #d63384;
+        }
+
+        .instagram-link {
+            color: #E1306C;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 600px) {
+            .brand-name { font-size: 2rem; }
+            .trust-badges { flex-direction: column; align-items: center; }
+            .badge { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <h1 class="brand-name">Baby Essentials Hub</h1>
+            
+            <div class="hero-slider">
+                <div class="slide active">
+                    <img src="images/set1.jpg" alt="Baby Essentials">
+                </div>
+                <div class="slide">
+                    <img src="images/set2.jpg" alt="Baby Essentials">
+                </div>
+                <div class="slide">
+                    <img src="images/set3.jpg" alt="Baby Essentials">
+                </div>
+                <div class="slide">
+                    <img src="images/set4.jpg" alt="Baby Essentials">
+                </div>
+                <div class="slide">
+                    <img src="images/set5.jpg" alt="Baby Essentials">
+                </div>
+                <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+                <button class="next" onclick="moveSlide(1)">&#10095;</button>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge"><span>🚫</span> No COD Available</div>
+                <div class="badge"><span>🌿</span> 100% Muslin Cotton</div>
+                <div class="badge"><span>🚚</span> Free Shipping</div>
+                <div class="badge"><span>⭐</span> Customer Approved</div>
+                <div class="badge"><span>🔒</span> Secure Transaction</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DETAILED SETS (Set 1-5) -->
+    <div class="container">
+        <section class="product-section" id="detailed-sets">
+            <h2 class="section-title">Premium Baby Sets</h2>
+            
+            <!-- Set 1 -->
+            <div class="set-container">
+                <h3>Set 1</h3>
+                <div class="slider-container">
+                    <div class="slider-track" id="set1-track">
+                        <img src="images/set1_nestbed.jpg" alt="Set 1 Nestbed">
+                        <img src="images/set1_holder.jpg" alt="Set 1 Holder">
+                        <img src="images/set1_holder2.jpg" alt="Set 1 Holder 2">
+                        <img src="images/set1_basket.jpg" alt="Set 1 Basket">
+                    </div>
+                    <button class="slider-btn prev" onclick="moveSlider('set1', -1)">&#10094;</button>
+                    <button class="slider-btn next" onclick="moveSlider('set1', 1)">&#10095;</button>
+                </div>
+                <div class="set-details">
+                    <h4>Material Details:</h4>
+                    <ul>
+                        <li>Inner area: 100% Soft Muslin Cotton</li>
+                        <li>Outer: Print Cotton Blend</li>
+                        <li>Filling: Poly Cotton & Mattress Pad Foam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Set 2 -->
+            <div class="set-container">
+                <h3>Set 2</h3>
+                <div class="slider-container">
+                    <div class="slider-track" id="set2-track">
+                        <img src="images/set2_nestbed.jpg" alt="Set 2 Nestbed">
+                        <img src="images/set2_holder.jpg" alt="Set 2 Holder">
+                        <img src="images/set2_basket.jpg" alt="Set 2 Basket">
+                        <img src="images/set2_FeedingPillow.jpg" alt="Set 2 Feeding Pillow">
+                    </div>
+                    <button class="slider-btn prev" onclick="moveSlider('set2', -1)">&#10094;</button>
+                    <button class="slider-btn next" onclick="moveSlider('set2', 1)">&#10095;</button>
+                </div>
+                <div class="set-details">
+                    <h4>Material Details:</h4>
+                    <ul>
+                        <li>Inner area: 100% Soft Muslin Cotton</li>
+                        <li>Outer: Print Cotton Blend</li>
+                        <li>Filling: Poly Cotton & Mattress Pad Foam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Set 3 -->
+            <div class="set-container">
+                <h3>Set 3</h3>
+                <div class="slider-container">
+                    <div class="slider-track" id="set3-track">
+                        <img src="images/set3_nestbed.jpg" alt="Set 3 Nestbed">
+                        <img src="images/set3_holder.jpg" alt="Set 3 Holder">
+                        <img src="images/set3_basket.jpg" alt="Set 3 Basket">
+                        <img src="images/set3_feedingpillow.jpg" alt="Set 3 Feeding Pillow">
+                    </div>
+                    <button class="slider-btn prev" onclick="moveSlider('set3', -1)">&#10094;</button>
+                    <button class="slider-btn next" onclick="moveSlider('set3', 1)">&#10095;</button>
+                </div>
+                <div class="set-details">
+                    <h4>Material Details:</h4>
+                    <ul>
+                        <li>Inner area: 100% Soft Muslin Cotton</li>
+                        <li>Outer: Print Cotton Blend</li>
+                        <li>Filling: Poly Cotton & Mattress Pad Foam</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Set 4 -->
+            <div class="set-container">
+                <h3>Set 4</h3>
+                <div class="slider-container">
+                    <div class="slider-track" id="set4-track">
+                        <img src="images/set4_main.jpg" alt="Set 4 Main">
+                        <img src="images/set4_nestbed.jpg" alt="Set 4 Nestbed">
+                        <img src="images/set4_holder.jpg" alt="Set 4 Holder">
+                        <img src="images/set4_roundbed.jpg" alt="Set 4 Roundbed">
+                        <img src="images/set4_basket.jpg" alt="Set 4 Basket">
+                        <img src="images/set4_feedingpillow.jpg
